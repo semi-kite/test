@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Reservation {
+  id            String   @id @default(cuid())
+  name          String
+  phone         String
+  date          DateTime
+  startTime     String
+  endTime       String
+  equipmentType String
+  quantity      Int
+  giftChoice    String
+  message       String?
+  status        String   @default("PENDING")
+  createdAt     DateTime @default(now())
+}
+
+model QnaPost {
+  id           String   @id @default(cuid())
+  name         String
+  phone        String?
+  title        String
+  content      String
+  isSecret     Boolean  @default(false)
+  passwordHash String?
+  createdAt    DateTime @default(now())
+}
